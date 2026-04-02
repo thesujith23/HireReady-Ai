@@ -25,7 +25,10 @@ export default function Dashboard() {
     const loadUserMeta = async () => {
       try {
         const { data } = await api.get('/auth/me')
-        setUsage(data.usage || null)
+        // Map backend response to usage state
+        const used = data.aiUsage?.count || 0
+        const remaining = data.plan === 'pro' ? Infinity : (5 - used)
+        setUsage({ plan: data.plan, used, remaining, isPro: data.plan === 'pro' })
         localStorage.setItem('user', JSON.stringify(data))
       } catch (err) {
         // ignore dashboard meta load errors, AI calls will still show API errors
