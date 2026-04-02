@@ -49,7 +49,11 @@ export default function UpgradeModal({ onClose, onSuccess }) {
       const rzp = new window.Razorpay(options)
       rzp.open()
     } catch (err) {
-      setError(err.response?.data?.message || 'Something went wrong')
+      setError(
+        err.response?.data?.details ||
+        err.response?.data?.message ||
+        'Something went wrong'
+      )
     } finally {
       setLoading(false)
     }
@@ -59,8 +63,16 @@ export default function UpgradeModal({ onClose, onSuccess }) {
     <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000,
       fontFamily: 'system-ui, sans-serif' }}>
-      <div style={{ background: '#111827', border: '1px solid rgba(99,119,166,0.25)',
-        borderRadius: 16, padding: 32, width: '100%', maxWidth: 420 }}>
+      <div style={{
+        background: 'linear-gradient(180deg, rgba(17,24,39,0.96), rgba(17,24,39,0.65))',
+        border: '1px solid rgba(99,119,166,0.32)',
+        borderRadius: 18,
+        padding: 32,
+        width: '100%',
+        maxWidth: 420,
+        boxShadow: 'rgba(0,0,0,0.55) 0 30px 90px -60px',
+        backdropFilter: 'blur(12px)',
+      }}>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
           <div>
@@ -72,8 +84,9 @@ export default function UpgradeModal({ onClose, onSuccess }) {
         </div>
 
         <div style={{ textAlign: 'center', padding: '20px 0', marginBottom: 24,
-          background: 'rgba(99,102,241,0.08)', borderRadius: 12,
-          border: '1px solid rgba(99,102,241,0.2)' }}>
+          background: 'linear-gradient(180deg, rgba(99,102,241,0.12), rgba(99,102,241,0.06))',
+          borderRadius: 14,
+          border: '1px solid rgba(99,102,241,0.22)' }}>
           <div style={{ fontSize: 42, fontWeight: 800, color: '#818cf8' }}>₹299</div>
           <div style={{ color: '#94a3b8', fontSize: 14 }}>per month</div>
         </div>
@@ -95,9 +108,10 @@ export default function UpgradeModal({ onClose, onSuccess }) {
           style={{ width: '100%', marginTop: 20, padding: 13,
             background: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
             color: '#fff', border: 'none', borderRadius: 10,
-            fontWeight: 700, fontSize: 15,
+            fontWeight: 800, fontSize: 15,
             cursor: loading ? 'not-allowed' : 'pointer',
-            opacity: loading ? 0.7 : 1 }}>
+            opacity: loading ? 0.7 : 1,
+            boxShadow: 'rgba(99,102,241,0.35) 0 18px 40px -22px' }}>
           {loading ? '⏳ Loading...' : '⚡ Pay ₹299 with Razorpay'}
         </button>
 

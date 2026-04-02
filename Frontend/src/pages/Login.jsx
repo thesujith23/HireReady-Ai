@@ -59,18 +59,50 @@ function Field({ label, type, value, onChange, placeholder }) {
     <div style={{ marginBottom: 16 }}>
       <label style={{ display: 'block', fontSize: 13, color: '#94a3b8', marginBottom: 6, fontWeight: 500 }}>{label}</label>
       <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        style={{ width: '100%', background: '#1a2234', border: '1px solid rgba(99,119,166,0.18)',
-          borderRadius: 8, padding: '10px 12px', color: '#e2e8f0', fontSize: 14, outline: 'none', boxSizing: 'border-box' }} />
+        style={{
+          width: '100%',
+          background: 'rgba(17,24,39,0.55)',
+          border: '1px solid rgba(99,119,166,0.35)',
+          borderRadius: 12,
+          padding: '12px 12px',
+          color: '#e2e8f0',
+          fontSize: 14,
+          outline: 'none',
+          boxSizing: 'border-box',
+          backdropFilter: 'blur(10px)',
+          boxShadow: 'rgba(0,0,0,0.25) 0 14px 40px -30px',
+        }} />
     </div>
   )
 }
 
-const pageStyle = { minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center',
-  justifyContent: 'center', background: '#080c14', color: '#e2e8f0', fontFamily: 'system-ui, sans-serif', padding: 24 }
-const cardStyle = { background: '#111827', border: '1px solid rgba(99,119,166,0.18)', borderRadius: 12,
-  padding: '28px 32px', width: '100%', maxWidth: 420 }
+const pageStyle = {
+  minHeight: '100vh',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  background: `
+    radial-gradient(900px circle at 15% 0%, rgba(99,102,241,0.22), transparent 58%),
+    radial-gradient(700px circle at 85% 15%, rgba(139,92,246,0.16), transparent 55%),
+    #080c14`,
+  color: '#e2e8f0',
+  fontFamily: 'system-ui, sans-serif',
+  padding: 24,
+}
+const cardStyle = {
+  background: 'linear-gradient(180deg, rgba(17,24,39,0.95), rgba(17,24,39,0.62))',
+  border: '1px solid rgba(99,119,166,0.22)',
+  borderRadius: 14,
+  padding: '28px 32px',
+  width: '100%',
+  maxWidth: 420,
+  boxShadow: 'rgba(0,0,0,0.35) 0 26px 90px -55px',
+  backdropFilter: 'blur(10px)',
+}
 const submitBtn = { width: '100%', padding: '11px', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
-  color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: 'pointer' }
+  color: '#fff', border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 14, cursor: 'pointer',
+  boxShadow: 'rgba(99,102,241,0.22) 0 18px 50px -18px' }
 
 export default Login
   

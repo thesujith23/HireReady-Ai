@@ -90,7 +90,9 @@ export default function InterviewTab({ onUsageUpdate }) {
 const h2 = { fontSize: 20, fontWeight: 700, marginBottom: 6 }
 const sub = { color: '#94a3b8', fontSize: 13, marginBottom: 24 }
 const label = { display: 'block', fontSize: 13, color: '#94a3b8', marginBottom: 6, fontWeight: 500 }
-const input = { width: '100%', background: '#1a2234', border: '1px solid rgba(99,119,166,0.18)',
-  borderRadius: 8, padding: '10px 12px', color: '#e2e8f0', fontSize: 14, outline: 'none', boxSizing: 'border-box' }
+const input = { width: '100%', background: 'rgba(17,24,39,0.55)', border: '1px solid rgba(99,119,166,0.35)',
+  borderRadius: 12, padding: '10px 12px', color: '#e2e8f0', fontSize: 14, outline: 'none', boxSizing: 'border-box',
+  backdropFilter: 'blur(10px)', boxShadow: 'rgba(0,0,0,0.22) 0 14px 40px -30px' }
 const btn = { padding: '10px 22px', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
-  color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: 'pointer' }
+  color: '#fff', border: 'none', borderRadius: 12, fontWeight: 800, fontSize: 14, cursor: 'pointer',
+  boxShadow: 'rgba(99,102,241,0.35) 0 20px 50px -28px' }

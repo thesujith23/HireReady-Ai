@@ -46,9 +46,21 @@ function HistoryTab() {
         const when = new Date(item.createdAt).toLocaleString()
 
         return (
-          <div key={item._id} style={{ background: '#111827', border: '1px solid rgba(99,119,166,0.18)',
-            borderRadius: 10, padding: '16px 20px', display: 'flex', justifyContent: 'space-between',
-            alignItems: 'center', marginBottom: 10 }}>
+          <div
+            key={item._id}
+            style={{
+              background: 'linear-gradient(180deg, rgba(17,24,39,0.95), rgba(17,24,39,0.62))',
+              border: '1px solid rgba(99,119,166,0.22)',
+              borderRadius: 12,
+              padding: '16px 20px',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: 10,
+              boxShadow: 'rgba(0,0,0,0.26) 0 22px 70px -55px',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
               <span style={{ fontSize: 22 }}>{meta.icon}</span>
               <div>

@@ -19,11 +19,17 @@ export default function Landing() {
   ]
 
   return (
-    <div style={{ minHeight: '100vh', background: '#080c14', color: '#e2e8f0', fontFamily: 'system-ui, sans-serif' }}>
+    <div style={{ minHeight: '100vh',
+      background: `
+        radial-gradient(900px circle at 15% 0%, rgba(99,102,241,0.22), transparent 58%),
+        radial-gradient(700px circle at 85% 15%, rgba(139,92,246,0.16), transparent 55%),
+        radial-gradient(500px circle at 50% 90%, rgba(99,102,241,0.10), transparent 60%),
+        #080c14`,
+      color: '#e2e8f0', fontFamily: 'system-ui, sans-serif' }}>
       {/* NAV */}
       <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         padding: isMobile ? '14px 16px' : '18px 40px', borderBottom: '1px solid rgba(99,119,166,0.18)', background: '#080c14',
-        position: 'sticky', top: 0, zIndex: 100 }}>
+        position: 'sticky', top: 0, zIndex: 100, backdropFilter: 'blur(10px)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ fontSize: 22 }}>🚀</span>
           <span style={{ fontWeight: 700, fontSize: 16 }}>HireReady<span style={{ color: '#6366f1' }}>AI</span></span>
@@ -100,13 +106,26 @@ export default function Landing() {
 }
 
 const cardStyle = {
-  background: '#111827', border: '1px solid rgba(99,119,166,0.18)',
-  borderRadius: 12, padding: '20px 24px',
+  background: 'linear-gradient(180deg, rgba(17,24,39,0.92), rgba(17,24,39,0.60))',
+  border: '1px solid rgba(99,119,166,0.22)',
+  borderRadius: 14,
+  padding: '20px 24px',
+  boxShadow: 'rgba(0,0,0,0.35) 0 18px 60px -30px',
+  backdropFilter: 'blur(10px)',
 }
 
 function btnStyle(variant) {
-  const base = { border: 'none', borderRadius: 8, fontWeight: 600, cursor: 'pointer',
-    fontSize: 14, padding: '11px 22px', transition: 'all .15s' }
+  const base = {
+    border: 'none',
+    borderRadius: 10,
+    fontWeight: 700,
+    cursor: 'pointer',
+    fontSize: 14,
+    padding: '11px 22px',
+    transition: 'all .15s',
+    boxShadow: 'rgba(99,102,241,0.18) 0 10px 30px -12px',
+    letterSpacing: 0.2,
+  }
   if (variant === 'primary') return { ...base, background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', color: '#fff' }
   if (variant === 'outline') return { ...base, background: 'transparent', color: '#e2e8f0', border: '1px solid rgba(99,119,166,0.35)' }
   return { ...base, background: 'transparent', color: '#94a3b8' }
