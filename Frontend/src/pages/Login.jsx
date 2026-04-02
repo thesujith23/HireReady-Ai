@@ -1,0 +1,76 @@
+import { useState } from 'react'
+import { useNavigate, Link } from 'react-router-dom'
+import api from '../api/axios'
+
+function Login() {
+  const nav = useNavigate()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+    try {
+      const res = await api.post('/auth/login', { email, password })
+      localStorage.setItem('token', res.data.token)
+      localStorage.setItem('user', JSON.stringify(res.data.user))
+      nav('/dashboard')
+    } catch (err) {
+      setError(err.response?.data?.message || 'Login failed. Try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div style={pageStyle}>
+      <Link to="/" style={{ textDecoration: 'none', color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 28 }}>
+        <span style={{ fontSize: 22 }}>🚀</span>
+        <span style={{ fontWeight: 700, fontSize: 16 }}>HireReady<span style={{ color: '#6366f1' }}>AI</span></span>
+      </Link>
+
+      <div style={cardStyle}>
+        <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>Welcome back 👋</h2>
+        <p style={{ color: '#94a3b8', fontSize: 13, marginBottom: 24 }}>Sign in to continue your prep</p>
+
+        <form onSubmit={handleSubmit}>
+          <Field label="Email" type="email" value={email} onChange={setEmail} placeholder="you@email.com" />
+          <Field label="Password" type="password" value={password} onChange={setPassword} placeholder="••••••••" />
+          {error && <p style={{ color: '#ef4444', fontSize: 13, marginBottom: 12 }}>{error}</p>}
+          <button type="submit" disabled={loading} style={submitBtn}>
+            {loading ? '⏳ Signing in...' : 'Sign In'}
+          </button>
+        </form>
+
+        <p style={{ textAlign: 'center', marginTop: 18, fontSize: 13, color: '#94a3b8' }}>
+          No account?{' '}
+          <Link to="/register" style={{ color: '#818cf8', fontWeight: 600, textDecoration: 'none' }}>Sign up free</Link>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function Field({ label, type, value, onChange, placeholder }) {
+  return (
+    <div style={{ marginBottom: 16 }}>
+      <label style={{ display: 'block', fontSize: 13, color: '#94a3b8', marginBottom: 6, fontWeight: 500 }}>{label}</label>
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
+        style={{ width: '100%', background: '#1a2234', border: '1px solid rgba(99,119,166,0.18)',
+          borderRadius: 8, padding: '10px 12px', color: '#e2e8f0', fontSize: 14, outline: 'none', boxSizing: 'border-box' }} />
+    </div>
+  )
+}
+
+const pageStyle = { minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center',
+  justifyContent: 'center', background: '#080c14', color: '#e2e8f0', fontFamily: 'system-ui, sans-serif', padding: 24 }
+const cardStyle = { background: '#111827', border: '1px solid rgba(99,119,166,0.18)', borderRadius: 12,
+  padding: '28px 32px', width: '100%', maxWidth: 420 }
+const submitBtn = { width: '100%', padding: '11px', background: 'linear-gradient(135deg,#6366f1,#8b5cf6)',
+  color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, fontSize: 14, cursor: 'pointer' }
+
+export default Login
+  
