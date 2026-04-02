@@ -8,6 +8,14 @@ export default function UpgradeModal({ onClose, onSuccess }) {
   const handleUpgrade = async () => {
     setLoading(true)
     setError('')
+    
+    // Check if Razorpay script is loaded
+    if (!window.Razorpay) {
+      setError('Razorpay script failed to load. Please refresh the page and try again.')
+      setLoading(false)
+      return
+    }
+    
     try {
       const { data } = await api.post('/payment/create-order')
 
